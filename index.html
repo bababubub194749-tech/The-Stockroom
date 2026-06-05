@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Your Website Says In Stock When the Shelf Is Empty</title>
+<meta name="description" content="A practical look at why online and in-store inventory drift apart in growing retail businesses — where the gaps come from, and how to close them for good.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#7fb51e;
+    --accent-dark:#688f19;
+    --ink:#1a1a1a;
+    --ink-2:#242424;
+    --text:#212529;
+    --muted:#5b6168;
+    --muted-light:#a9aea3;
+    --bg:#ffffff;
+    --surface:#f4f6f0;
+    --border:#e2e6da;
+    --font:"Roboto","Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent-dark);}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px;}
+
+  /* dark hero */
+  .hero{background:var(--ink);color:#fff;padding:18px 0 70px;}
+  .hero .bar{display:flex;align-items:center;justify-content:space-between;height:56px;border-bottom:1px solid #333;}
+  .mark{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;color:#fff;letter-spacing:-.01em;}
+  .mark .dot{width:13px;height:13px;border-radius:3px;background:var(--accent);}
+  .hero nav a{color:var(--muted-light);text-decoration:none;font-size:14px;font-weight:500;margin-left:22px;}
+  .hero nav a:hover{color:#fff;}
+  @media(max-width:600px){.hero nav{display:none;}}
+  .hero .top{padding-top:60px;}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);}
+  .hero h1{font-size:clamp(33px,5.6vw,54px);line-height:1.06;font-weight:900;letter-spacing:-.02em;margin:16px 0 0;max-width:14ch;}
+  .hero p.lead{font-size:20px;color:#cfd3c9;margin-top:20px;max-width:600px;}
+
+  /* stat band */
+  .stats{background:var(--ink-2);}
+  .stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:0 24px;}
+  .stat{padding:26px 0;text-align:center;border-right:1px solid #333;}
+  .stat:last-child{border-right:none;}
+  .stat .n{font-size:30px;font-weight:900;color:var(--accent);line-height:1;}
+  .stat .l{font-size:13px;color:var(--muted-light);margin-top:8px;}
+  @media(max-width:560px){.stats .wrap{grid-template-columns:1fr;}.stat{border-right:none;border-bottom:1px solid #333;}.stat:last-child{border-bottom:none;}}
+
+  section{padding:46px 0;border-bottom:1px solid var(--border);}
+  h2{font-size:clamp(24px,3.6vw,32px);color:var(--ink);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-bottom:18px;}
+  h3{font-size:19px;color:var(--ink);font-weight:700;margin:0 0 6px;}
+  p{margin-bottom:18px;}
+  p:last-child{margin-bottom:0;}
+  strong{color:var(--ink);}
+  .lead-in{font-size:21px;color:var(--muted);}
+
+  /* gap cards */
+  .gaps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px;}
+  @media(max-width:640px){.gaps{grid-template-columns:1fr;}}
+  .gap{padding:22px;border:1px solid var(--border);border-radius:10px;background:var(--bg);}
+  .gap .num{font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.08em;}
+  .gap p{font-size:16px;color:var(--muted);margin:6px 0 0;}
+
+  /* fix path */
+  .path{margin-top:8px;}
+  .step{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--border);}
+  .step .b{font-size:26px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1;}
+  .step p{font-size:16px;color:var(--muted);margin:5px 0 0;}
+
+  .callout{background:var(--surface);border-left:4px solid var(--accent);padding:20px 24px;border-radius:0 8px 8px 0;margin-top:6px;}
+  .callout p{margin:0;}
+
+  details{border-top:1px solid var(--border);}
+  details summary{cursor:pointer;font-weight:700;color:var(--ink);padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;}
+  details summary::-webkit-details-marker{display:none;}
+  details summary:after{content:"+";color:var(--accent);font-weight:900;font-size:22px;line-height:1;}
+  details[open] summary:after{content:"–";}
+  details .ans{padding:0 0 16px;color:var(--muted);font-size:16px;}
+
+  footer{padding:36px 0 60px;}
+  footer p{font-size:14px;color:var(--muted);margin-bottom:8px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <div class="mark"><span class="dot"></span>The Stockroom</div>
+      <nav>
+        <a href="#gaps">Where it breaks</a>
+        <a href="#fix">The fix</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="top">
+      <span class="kicker">Retail Operations</span>
+      <h1>Your site says "in stock." The shelf is empty.</h1>
+      <p class="lead">The gap between what your channels report and what you actually have is where retailers quietly bleed margin. Here's where it comes from.</p>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="n">~8%</div><div class="l">of sales lost to stockouts, industry estimates</div></div>
+    <div class="stat"><div class="n">3–5</div><div class="l">systems a mid-size retailer juggles at once</div></div>
+    <div class="stat"><div class="n">1 cart</div><div class="l">is all it takes for a shopper to leave for good</div></div>
+  </div>
+</div>
+
+<main>
+
+<section>
+  <div class="wrap">
+    <p class="lead-in">A customer orders the last blue jacket online. Twenty minutes earlier, someone bought it off the rack in your downtown store. Now you've sold the same coat twice — and one of those two people is about to get an apology email.</p>
+    <p>Every retailer past a certain size knows this feeling. The online store, the point-of-sale, the warehouse count and the supplier feed all claim to know the truth about stock, and none of them quite agree. The numbers drift apart a little more each week, and the gap doesn't announce itself. It shows up as a refund, a one-star review, or a shopper who never comes back.</p>
+    <p>The instinct is to blame the staff who "forgot to update the count." Usually it's not them. It's the wiring underneath.</p>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="wrap">
+    <h2>Where the numbers actually drift</h2>
+    <p>Phantom stock rarely has one cause. It's a handful of small leaks that add up. The common ones:</p>
+    <div class="gaps">
+      <div class="gap"><div class="num">01</div><h3>Batch syncs, not live ones</h3><p>If your store and warehouse reconcile every few hours instead of in real time, every busy afternoon is a window where two channels sell the same unit.</p></div>
+      <div class="gap"><div class="num">02</div><h3>Returns that never re-enter stock</h3><p>An item comes back, gets set on a shelf, and the system still thinks it's sold. Multiply by a season of returns and your counts quietly rot.</p></div>
+      <div class="gap"><div class="num">03</div><h3>Plugins talking through plugins</h3><p>One connector links the store to the POS, another to shipping, a third to accounting. Each adds a delay and a place for a record to silently fail.</p></div>
+      <div class="gap"><div class="num">04</div><h3>Manual edits nobody logs</h3><p>A manager adjusts a count by hand to "fix" a wrong number. The next sync overwrites it, or worse, builds on top of the guess.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fix">
+  <div class="wrap">
+    <h2>Closing the gap, in order</h2>
+    <p>You don't fix this by buying one more tool and hoping it talks to the others. You fix it by deciding which system is allowed to be right, then making every other system listen to it.</p>
+    <div class="path">
+      <div class="step"><div class="b">1</div><div><h3>Pick a single source of truth</h3><p>One system owns the real stock number — usually the inventory or ERP layer, not the website. Everything else reads from it and isn't allowed to argue.</p></div></div>
+      <div class="step"><div class="b">2</div><div><h3>Make the sync near-instant</h3><p>Move from scheduled batches to event-driven updates. A sale anywhere should adjust the master count in seconds, not at the next refresh.</p></div></div>
+      <div class="step"><div class="b">3</div><div><h3>Close the returns loop</h3><p>A returned item has to re-enter available stock automatically when it's processed — not when someone remembers to type it in.</p></div></div>
+      <div class="step"><div class="b">4</div><div><h3>Replace connector chains with real integration</h3><p>When the plugin stack gets fragile, that's the point to bring in proper <a href="https://bitsorchestra.com/industries/retail">retail development services</a> and build the integrations directly, so your POS, store and stockroom share one record instead of passing copies around.</p></div></div>
+    </div>
+    <div class="callout">
+      <p><strong>A quick gut check:</strong> if your team keeps a private spreadsheet "to know what's really in stock," your systems have already lost their authority. That spreadsheet is telling you exactly what to rebuild.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why off-the-shelf only gets you so far</h2>
+    <p>Plug-and-play connectors are great early on. They're cheap, they install in an afternoon, and for a single store with a single sales channel they're often all you need. The trouble starts when you grow sideways — a second location, a marketplace listing, a wholesale arm — and each new channel needs to read and write to the same stock pool.</p>
+    <p>At that point the connectors start fighting each other. One assumes it owns the count, another overwrites it, a third lags behind. No amount of stacking more plugins fixes a problem that's really about who's in charge of the number. That's a build decision, not a buy decision, and pretending otherwise just delays the rebuild while the refunds pile up.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions we hear from store owners</h2>
+    <details>
+      <summary>Can't I just sync more often and call it done?</summary>
+      <div class="ans">More frequent syncing narrows the gap but doesn't close it. As long as two systems can both sell the same unit between updates, oversells stay possible. The real fix is one system holding the master count that the others defer to.</div>
+    </details>
+    <details>
+      <summary>How do I know if my plugin setup is the problem?</summary>
+      <div class="ans">Count your connectors. If stock data passes through three or more separate tools before it's "true" everywhere, each handoff is a place it can break — and you've probably already seen it break.</div>
+    </details>
+    <details>
+      <summary>Is custom integration worth it for a small chain?</summary>
+      <div class="ans">It depends on how much you're losing now. Add up oversell refunds, the staff hours spent reconciling counts, and the customers who walked. If that number rivals a build, the build pays for itself faster than it looks.</div>
+    </details>
+    <details>
+      <summary>Will rebuilding the inventory wiring break my store?</summary>
+      <div class="ans">Not if it's phased. You set the source of truth first, migrate one channel at a time, and run the old and new flows side by side until you trust the new one. Nobody flips a switch on the whole stack at once.</div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>The Stockroom</strong> — working notes on the operational side of retail: inventory, channels, and the small data leaks that cost real money.</p>
+    <p>Independent resource. We're not selling software; links go to places worth reading when you're ready to dig deeper.</p>
+  </div>
+</footer>
+
+</body>
+</html>
